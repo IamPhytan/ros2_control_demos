@@ -99,10 +99,17 @@ int main(int argc, char ** argv)
   auto & last_point_msg = trajectory_msg.points.back();
   std::fill(last_point_msg.velocities.begin(), last_point_msg.velocities.end(), 0.0);
 
-  pub->publish(trajectory_msg);
-  while (rclcpp::ok())
-  {
-  }
+  auto timer = node->create_wall_timer(
+    std::chrono::milliseconds(3500),
+    [&]()
+    {
+      RCLCPP_INFO(node->get_logger(), "Sending trajectory...");
+      pub->publish(trajectory_msg);
+      RCLCPP_INFO(node->get_logger(), "Done!");
+    });
+
+  rclcpp::spin(node);
+  rclcpp::shutdown();
 
   return 0;
 }

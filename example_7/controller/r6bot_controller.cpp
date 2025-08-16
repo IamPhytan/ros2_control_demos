@@ -84,7 +84,7 @@ controller_interface::CallbackReturn RobotController::on_configure(const rclcpp_
   auto callback =
     [this](const std::shared_ptr<trajectory_msgs::msg::JointTrajectory> traj_msg) -> void
   {
-    RCLCPP_INFO(get_node()->get_logger(), "Received new trajectory.");
+    RCLCPP_DEBUG(get_node()->get_logger(), "Received new point.");
     traj_msg_external_point_ptr_.writeFromNonRT(traj_msg);
     new_msg_ = true;
   };
@@ -178,7 +178,7 @@ controller_interface::return_type RobotController::update(
     // If we have reached the end of the trajectory, reset it..
     if (reached_end)
     {
-      RCLCPP_INFO(get_node()->get_logger(), "Trajectory execution complete.");
+      RCLCPP_DEBUG(get_node()->get_logger(), "Trajectory execution complete.");
       trajectory_msg_.reset();
     }
 

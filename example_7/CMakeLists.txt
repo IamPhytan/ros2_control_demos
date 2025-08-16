@@ -42,9 +42,14 @@ endforeach()
 
 ## COMPILE
 add_executable(send_trajectory reference_generator/send_trajectory.cpp)
+add_executable(send_traj_points reference_generator/send_traj_points.cpp)
 
 ament_target_dependencies(
   send_trajectory PUBLIC
+  ${REF_GEN_INCLUDE_DEPENDS}
+)
+ament_target_dependencies(
+  send_traj_points PUBLIC
   ${REF_GEN_INCLUDE_DEPENDS}
 )
 
@@ -87,6 +92,10 @@ install(
 )
 install(
     TARGETS send_trajectory
+    RUNTIME DESTINATION lib/ros2_control_demo_example_7
+)
+install(
+    TARGETS send_traj_points
     RUNTIME DESTINATION lib/ros2_control_demo_example_7
 )
 
